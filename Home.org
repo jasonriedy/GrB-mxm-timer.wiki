@@ -1,0 +1,11 @@
+* How to use this for generating Graph500-like data
+
+After building against any GraphBLAS library, the following will produce an edge list of scale 31 working in chunks of 2^{28} edges (assuming bash):
+
+#+BEGIN_SRC bash
+./GrB-mxm-timer -f spgemm-31.bin --dump --binary --verbose=1000 -s 31 --NE-chunk-size=$((2**28))
+#+END_SRC
+
+The file format is relatively trivial and includes byte-order information.  See [[https://github.com/jasonriedy/GrB-mxm-timer/blob/main/io.c][io.c]] for details.
+
+Note that this *only* generates the edge list.  The GraphBLAS library into which this is fed will use its own internal format.
